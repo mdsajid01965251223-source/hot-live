@@ -67,14 +67,16 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
   <button type="button" id="startAd">Start call</button>
   <div id="adGate" hidden style="margin-top:16px;text-align:left;background:#0a1321;border:1px solid #263750;border-radius:12px;padding:14px">
    <div style="display:flex;justify-content:space-between;gap:10px;align-items:center">
-    <b>Advertisement</b><span id="adCountdown" style="color:#60a5fa;font-weight:bold">10s</span>
+    <b>Advertisement · Sponsored</b><span id="adCountdown" style="color:#60a5fa;font-weight:bold">10s</span>
    </div>
-   <div style="min-height:110px;display:grid;place-items:center;background:#111c2e;border-radius:9px;margin:12px 0;color:#9aabc2;text-align:center;padding:12px">
-    Ad placement preview<br><small>Approved ad code can be added here later.</small>
+   <div style="min-height:110px;background:#111c2e;border-radius:9px;margin:12px 0;padding:12px;overflow:hidden">
+    <script async fetchpriority="high" data-cfasync="false" src="https://brijmohan.org/21/8fb68f16b853db30e142cf6189a04864"></script>
+    <div id="container-8fb68f16b853db30e142cf6189a04864"></div>
    </div>
-   <button type="button" id="continueCall" disabled>Continue</button>
+   <p class="note">বিজ্ঞাপনটি ঐচ্ছিক। কাউন্টডাউন শেষ হওয়ার আগেও Continue চাপতে পারবে। বিজ্ঞাপনে ক্লিক করা প্রয়োজন নেই।</p>
+   <button type="button" id="continueCall">Continue</button>
   </div>
-  <p class="note" id="callMessage" role="status">প্রতিবার কল শুরু করার আগে ১০ সেকেন্ডের এই ডেমো বিজ্ঞাপন ধাপ দেখানো হবে। এটি এখনো আসল Adsterra বিজ্ঞাপন নয়।</p>
+  <p class="note" id="callMessage" role="status">Start call চাপলে বিজ্ঞাপনের জায়গাটি দেখা যাবে। এটি এখনো বাস্তব ভিডিও কল নয়।</p>
  </div>
 </section>
 </main>
@@ -116,24 +118,20 @@ const callMessage=document.getElementById('callMessage');
 startAd.addEventListener('click',()=>{
  if(adTimer)clearInterval(adTimer);
  let seconds=10;
- adGate.hidden=false;continueCall.disabled=true;continueCall.textContent='Continue';
+ adGate.hidden=false;continueCall.disabled=false;continueCall.textContent='Continue';
  adCountdown.textContent=seconds+'s';
- callMessage.textContent='বিজ্ঞাপনের ডেমো চলছে। কাউন্টডাউন শেষ হলে Continue চাপতে পারবে।';
+ callMessage.textContent='বিজ্ঞাপন ঐচ্ছিকভাবে দেখানো হচ্ছে। চাইলে এখনই Continue চাপতে পারবে।';
  adTimer=setInterval(()=>{
   seconds-=1;adCountdown.textContent=seconds+'s';
-  if(seconds<=0){clearInterval(adTimer);adTimer=null;continueCall.disabled=false;adCountdown.textContent='Done';}
+  if(seconds<=0){clearInterval(adTimer);adTimer=null;adCountdown.textContent='Done';}
  },1000);
 });
 continueCall.addEventListener('click',()=>{
- if(continueCall.disabled)return;
+ if(adTimer){clearInterval(adTimer);adTimer=null;}
  callMessage.textContent='এটি এখনো ডেমো। বাস্তব কলের আগে লগইন, অপর পক্ষের সম্মতি, কল গ্রহণ/বাতিল এবং রিপোর্ট করার ব্যবস্থা তৈরি করতে হবে।';
  adGate.hidden=true;
 });
 document.getElementById('year').textContent=new Date().getFullYear();
 </script>
-
-<!-- Adsterra Social Bar: supplied ad unit code -->
-<script async fetchpriority="high" data-cfasync="false" src="https://brijmohan.org/21/8fb68f16b853db30e142cf6189a04864"></script>
-<div id="container-8fb68f16b853db30e142cf6189a04864"></div>
 </body>
 </html>
