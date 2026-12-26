@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="HOT Live — videos, community chat and private calls.">
+<title>HOT Live</title>
+<style>
+:root{color-scheme:dark;--bg:#080d18;--panel:#111c2e;--panel2:#17253b;--line:#263750;--blue:#60a5fa;--muted:#9aabc2;--white:#f4f7fb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px Arial,sans-serif}
+header{height:68px;padding:0 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:#0b1423;position:sticky;top:0;z-index:5}
+.logo{font-size:25px;font-weight:900;letter-spacing:1px;color:var(--blue)}.status{font-size:12px;color:#86efac;font-weight:bold}
+main{width:min(1000px,94%);margin:22px auto 92px}.page{display:none}.page.active{display:block}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:17px;min-width:0}
+h2{font-size:18px;margin:0 0 14px}.video{width:100%;aspect-ratio:16/9;background:#030712;border-radius:12px;display:grid;place-items:center;overflow:hidden}
+video{width:100%;height:100%;object-fit:contain;background:#030712}.placeholder{text-align:center;color:var(--muted)}.play{font-size:42px;color:var(--blue)}
+.note{font-size:12px;color:var(--muted);line-height:1.5;margin:12px 0}
+button,.filelabel{border:0;border-radius:9px;background:var(--blue);color:#07111f;font-weight:bold;padding:11px 14px;cursor:pointer}
+button.secondary{background:var(--panel2);color:var(--white);border:1px solid var(--line)}
+.admin{margin-top:18px;border-top:1px solid var(--line);padding-top:15px}.adminrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.filelabel{display:inline-block}
+input[type=file]{display:none}input,textarea{min-width:0;background:#0a1321;border:1px solid var(--line);border-radius:9px;padding:12px;color:white;width:100%}
+.chatbox{height:55vh;min-height:260px;max-height:480px;overflow:auto;background:#0a1321;border:1px solid var(--line);border-radius:11px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.msg{background:var(--panel2);padding:9px 11px;border-radius:10px;overflow-wrap:anywhere}.msg b{color:var(--blue);font-size:12px;display:block;margin-bottom:4px}.msg span{font-size:14px}
+.chatform{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:10px}.namefield{margin-bottom:9px}
+.call-card{text-align:center;padding:34px 15px}.call-icon{width:90px;height:90px;border-radius:50%;background:#172b45;display:grid;place-items:center;font-size:38px;margin:12px auto 18px}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:10;background:#0b1423;border-top:1px solid var(--line);display:flex;justify-content:center;padding:8px 10px calc(8px + env(safe-area-inset-bottom));gap:8px}
+.navbtn{background:transparent;color:var(--muted);border:1px solid transparent;min-width:90px;padding:9px 12px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px}
+.navbtn .ico{font-size:20px}.navbtn.active{color:var(--blue);background:#14243a;border-color:#294565}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
+@media(min-width:760px){main{margin-top:30px}.panel{padding:22px}.chatbox{height:430px}}
+</style>
+</head>
+<body>
+<header><div class="logo">HOT LIVE</div><div class="status">● COMMUNITY</div></header>
+<main>
+<section class="page active" id="videoPage">
+ <div class="panel">
+  <h2>Video</h2>
+  <div class="video" id="videoArea"><div class="placeholder"><div class="play">▶</div><div>Videos will appear here</div></div></div>
+  <p class="note">ভিডিও প্রকাশ করবেন শুধু সাইটের অনুমোদিত অ্যাডমিন।</p>
+  <div class="admin">
+   <h2>Admin video preview</h2>
+   <div class="adminrow">
+    <label class="filelabel" for="videoFile">Choose video</label>
+    <input id="videoFile" type="file" accept="video/*">
+    <button class="secondary" id="clearVideo" type="button">Remove video</button>
+   </div>
+   <p class="note">এটি শুধু এই ডিভাইসের প্রিভিউ। সবার জন্য ভিডিও প্রকাশ করতে অ্যাডমিন লগইন ও অনলাইন স্টোরেজ যুক্ত করতে হবে।</p>
+  </div>
+ </div>
+</section>
+<section class="page" id="chatPage">
+ <div class="panel">
+  <h2>Community Chat</h2>
+  <input class="namefield" id="name" maxlength="24" placeholder="Your display name" aria-label="Your display name">
+  <div class="chatbox" id="chatbox" aria-live="polite"><div class="msg"><b>HOT Live</b><span>Welcome! Please be respectful.</span></div></div>
+  <form class="chatform" id="chatForm"><input id="message" maxlength="300" placeholder="Write a message..." aria-label="Message" required><button type="submit">Send</button></form>
+  <p class="note">এই ডেমো চ্যাট শুধু এই ব্রাউজারে দেখা যায়। সবার সঙ্গে রিয়েল-টাইম চ্যাটের জন্য ব্যাকএন্ড, moderation ও abuse-report ব্যবস্থা লাগবে।</p>
+ </div>
+</section>
+<section class="page" id="callPage">
+ <div class="panel call-card">
+  <h2>Private Video Call</h2>
+  <div class="call-icon">📹</div>
+  <h3>Connect with someone you know</h3>
+  <p class="note">ভিডিও কল চালুর আগে দুইজনের অ্যাকাউন্ট, পরিচয় যাচাই এবং কল গ্রহণের সম্মতি প্রয়োজন। অচেনা মানুষের সঙ্গে স্বয়ংক্রিয়ভাবে কল মেলানো হবে না।</p>
+  <button type="button" id="startAd">Start call</button>
+  <div id="adGate" hidden style="margin-top:16px;text-align:left;background:#0a1321;border:1px solid #263750;border-radius:12px;padding:14px">
+   <div style="display:flex;justify-content:space-between;gap:10px;align-items:center">
+    <b>Advertisement</b><span id="adCountdown" style="color:#60a5fa;font-weight:bold">10s</span>
+   </div>
+   <div style="min-height:110px;display:grid;place-items:center;background:#111c2e;border-radius:9px;margin:12px 0;color:#9aabc2;text-align:center;padding:12px">
+    Ad placement preview<br><small>Approved ad code can be added here later.</small>
+   </div>
+   <button type="button" id="continueCall" disabled>Continue</button>
+  </div>
+  <p class="note" id="callMessage" role="status">প্রতিবার কল শুরু করার আগে ১০ সেকেন্ডের এই ডেমো বিজ্ঞাপন ধাপ দেখানো হবে। এটি এখনো আসল Adsterra বিজ্ঞাপন নয়।</p>
+ </div>
+</section>
+</main>
+<footer>© <span id="year"></span> HOT Live</footer>
+<nav class="bottom-nav" aria-label="Main navigation">
+ <button class="navbtn active" data-page="videoPage"><span class="ico">▶</span>Video</button>
+ <button class="navbtn" data-page="chatPage"><span class="ico">💬</span>Chat</button>
+ <button class="navbtn" data-page="callPage"><span class="ico">📹</span>Call</button>
+</nav>
+<script>
+document.querySelectorAll('.navbtn').forEach(btn=>btn.addEventListener('click',()=>{
+ document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b===btn));
+ document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===btn.dataset.page));
+}));
+const videoFile=document.getElementById('videoFile'),videoArea=document.getElementById('videoArea');
+let currentVideoUrl=null;
+videoFile.addEventListener('change',()=>{
+ const file=videoFile.files&&videoFile.files[0];if(!file)return;
+ if(currentVideoUrl)URL.revokeObjectURL(currentVideoUrl);
+ currentVideoUrl=URL.createObjectURL(file);videoArea.replaceChildren();
+ const video=document.createElement('video');video.controls=true;video.playsInline=true;video.src=currentVideoUrl;videoArea.appendChild(video);
+});
+document.getElementById('clearVideo').addEventListener('click',()=>{
+ if(currentVideoUrl)URL.revokeObjectURL(currentVideoUrl);currentVideoUrl=null;videoFile.value='';
+ videoArea.innerHTML='<div class="placeholder"><div class="play">▶</div><div>Videos will appear here</div></div>';
+});
+document.getElementById('chatForm').addEventListener('submit',e=>{
+ e.preventDefault();const name=document.getElementById('name').value.trim(),message=document.getElementById('message').value.trim();
+ if(!name||!message){alert('Enter your display name and message.');return;}
+ const item=document.createElement('div');item.className='msg';const author=document.createElement('b'),body=document.createElement('span');
+ author.textContent=name;body.textContent=message;item.append(author,body);const box=document.getElementById('chatbox');box.appendChild(item);box.scrollTop=box.scrollHeight;document.getElementById('message').value='';
+});
+let adTimer=null;
+const startAd=document.getElementById('startAd');
+const adGate=document.getElementById('adGate');
+const adCountdown=document.getElementById('adCountdown');
+const continueCall=document.getElementById('continueCall');
+const callMessage=document.getElementById('callMessage');
+startAd.addEventListener('click',()=>{
+ if(adTimer)clearInterval(adTimer);
+ let seconds=10;
+ adGate.hidden=false;continueCall.disabled=true;continueCall.textContent='Continue';
+ adCountdown.textContent=seconds+'s';
+ callMessage.textContent='বিজ্ঞাপনের ডেমো চলছে। কাউন্টডাউন শেষ হলে Continue চাপতে পারবে।';
+ adTimer=setInterval(()=>{
+  seconds-=1;adCountdown.textContent=seconds+'s';
+  if(seconds<=0){clearInterval(adTimer);adTimer=null;continueCall.disabled=false;adCountdown.textContent='Done';}
+ },1000);
+});
+continueCall.addEventListener('click',()=>{
+ if(continueCall.disabled)return;
+ callMessage.textContent='এটি এখনো ডেমো। বাস্তব কলের আগে লগইন, অপর পক্ষের সম্মতি, কল গ্রহণ/বাতিল এবং রিপোর্ট করার ব্যবস্থা তৈরি করতে হবে।';
+ adGate.hidden=true;
+});
+document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
